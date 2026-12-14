@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>MPI PAI Kelas 5 - Bab 6: Hidup Damai Dalam Kebersamaan</title>
+  <!-- Google Fonts: Fredoka (Display), Nunito (Body), Amiri (Teks Al-Qur'an) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+            arabic: ['Amiri', 'serif'],
+          },
+          colors: {
+            brand: {
+              teal: '#0F766E',
+              tealDark: '#115E59',
+              tealLight: '#CCFBF1',
+              sky: '#0369A1',
+              skyLight: '#E0F2FE',
+              amber: '#D97706',
+              amberLight: '#FEF3C7',
+              mint: '#F0FDF4',
+              ink: '#1E293B'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-main: #F0FDF4;
+      --surface: #FFFFFF;
+      --primary: #0F766E;
+      --secondary: #0369A1;
+      --accent: #D97706;
+      --text-main: #1E293B;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .arabic-text {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      line-height: 2.3;
+    }
+
+    /* Target sentuh minimal 60x60px untuk FID & Layar Sentuh */
+    .touch-target {
+      min-height: 60px;
+      min-width: 60px;
+    }
+
+    /* Transisi Halaman & Feedback */
+    .page-section {
+      animation: fadeSlideIn 0.35s ease forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounceFeedback {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(1.06); }
+      70% { transform: scale(0.98); }
+    }
+
+    @keyframes shakeFeedback {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-6px); }
+    }
+
+    .anim-bounce { animation: bounceFeedback 0.45s ease; }
+    .anim-shake { animation: shakeFeedback 0.4s ease; }
+
+    /* Pola Islami Halus untuk Background Cover */
+    .islamic-pattern {
+      background-color: #ecfdf5;
+      background-image: radial-gradient(#0f766e 1.1px, transparent 1.1px), radial-gradient(#0369a1 1.1px, #ecfdf5 1.1px);
+      background-size: 44px 44px;
+      background-position: 0 0, 22px 22px;
+    }
+
+    /* Custom Scrollbar ramah anak */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb { background: #0f766e; border-radius: 8px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- HEADER & NAVIGASI UTAMA (Konsisten di seluruh halaman) -->
+  <header id="main-navbar" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-4 border-teal-600 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+      <!-- Identitas Singkat -->
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-teal-700 text-white flex items-center justify-center font-display text-xl font-bold shadow">
+          PAI 5
+        </div>
+        <div>
+          <p class="text-xs sm:text-sm font-bold text-teal-800 uppercase tracking-wider">Bab 6 • Fase C</p>
+          <h1 class="text-base sm:text-lg font-display font-bold text-slate-800 leading-tight">Hidup Damai Dalam Kebersamaan</h1>
+        </div>
+      </div>
+
+      <!-- Status Bintang / Poin & Tombol Suara -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="bg-amber-100 border-2 border-amber-400 px-3 py-2 rounded-2xl flex items-center gap-2 shadow-sm" title="Total Bintang Belajar">
+          <span class="text-xl">⭐</span>
+          <span id="global-stars" class="font-display font-bold text-amber-800 text-lg">0</span>
+        </div>
+        <button onclick="toggleSound()" id="btn-sound" class="touch-target px-3 rounded-2xl bg-sky-100 border-2 border-sky-400 text-sky-900 font-bold flex items-center justify-center gap-1 active:scale-95 transition" aria-label="Suara Efek">
+          <span id="sound-icon" class="text-xl">🔊</span>
+          <span class="hidden md:inline text-sm">Suara</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bar Menu Navigasi 9 Item (Target sentuh besar untuk FID, Desktop, Mobile) -->
+    <nav aria-label="Menu Utama" class="bg-teal-50 border-t border-teal-200 overflow-x-auto">
+      <div class="max-w-7xl mx-auto px-2 py-2 flex items-center justify-start lg:justify-center gap-1.5 sm:gap-2 min-w-max">
+        <button onclick="navigateTo('beranda')" data-nav="beranda" class="nav-btn touch-target px-3 sm:px-4 py-2 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-1.5 transition border-2">
+          <span>🏠</span><span>Beranda</span>
+        </button>
+        <button onclick="navigateTo('materi')" data-nav="materi" class="nav-btn touch-target px-3 sm:px-4 py-2 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-1.5 transition border-2">
+          <span>📖</span><span>Materi</span>
+        </button>
+        <button onclick="navigateTo('aktivitas')" data-nav="aktivitas" class="nav-btn touch-target px-3 sm:px-4 py-2 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-1.5 transition border-2">
+          <span>🎯</span><span>Aktivitas</span>
+        </button>
+        <button onclick="navigateTo('game')" data-nav="game" class="nav-btn touch-target px-3 sm:px-4 py-2 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-1.5 transition border-2">
+          <span>🎮</span><span>Game</span>
+        </button>
+        <button onclick="navigateTo('latihan')" data-nav="latihan" class="nav-btn touch-target px-3 sm:px-4 py-2 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-1.5 transition border-2">
+          <span>📝</span><span>Latihan</span>
+        </button>
+        <button onclick="navigateTo('kuis')" data-nav="kuis" class="nav-btn touch-target px-3 sm:px-4 py-2 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-1.5 transition border-2">
+          <span>❓</span><span>Kuis</span>
+        </button>
+        <button onclick="navigateTo('hasil')" data-nav="hasil" class="nav-btn touch-target px-3 sm:px-4 py-2 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-1.5 transition border-2">
+          <span>🏆</span><span>Hasil</span>
+        </button>
+        <button onclick="navigateTo('refleksi')" data-nav="refleksi" class="nav-btn touch-target px-3 sm:px-4 py-2 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-1.5 transition border-2">
+          <span>💭</span><span>Refleksi</span>
+        </button>
+        <button onclick="navigateTo('petunjuk')" data-nav="petunjuk" class="nav-btn touch-target px-3 sm:px-4 py-2 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-1.5 transition border-2">
+          <span>📋</span><span>Petunjuk</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- KONTEN UTAMA DINAMIS -->
+  <main id="app-content" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Konten dirender lewat JavaScript sesuai halaman aktif -->
+  </main>
+
+  <!-- FOOTER NAVIGASI CEPAT (Back / Next Konsisten) -->
+  <footer class="bg-white border-t-2 border-teal-200 py-4 px-4 sm:px-6 mt-auto">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
+        <button id="btn-prev-page" onclick="stepPage(-1)" class="touch-target px-5 py-3 rounded-2xl bg-slate-100 border-2 border-slate-300 text-slate-800 font-bold text-base sm:text-lg flex items-center gap-2 active:scale-95 transition disabled:opacity-40">
+          <span>⬅️</span><span>Sebelumnya</span>
+        </button>
+        <button id="btn-next-page" onclick="stepPage(1)" class="touch-target px-5 py-3 rounded-2xl bg-teal-700 border-2 border-teal-800 text-white font-bold text-base sm:text-lg flex items-center gap-2 shadow active:scale-95 transition disabled:opacity-40">
+          <span>Selanjutnya</span><span>➡️</span>
+        </button>
+      </div>
+      <p class="text-sm font-semibold text-slate-600 text-center sm:text-right">
+        Media Pembelajaran Interaktif • Disusun oleh <span class="text-teal-800 font-bold">M. Ripani, S.Pd</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- MODAL / MESSAGE BOX PENGGANTI ALERT -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 border-4 border-teal-600 shadow-2xl text-center space-y-4">
+      <div id="modal-icon" class="text-5xl mx-auto">🌟</div>
+      <h3 id="modal-title" class="text-2xl font-display font-bold text-slate-800">Pesan</h3>
+      <p id="modal-message" class="text-lg text-slate-700 leading-relaxed">Isi pesan di sini.</p>
+      <button onclick="closeModal()" class="touch-target w-full py-3 px-6 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-display font-bold text-xl shadow-md active:scale-95 transition">
+        Mengerti 👍
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. STATE & DATA PEMBELAJARAN (KURIKULUM MERDEKA PAI KELAS 5 BAB 6)
+       ========================================================================= */
+    const PAGES = ['beranda', 'materi', 'aktivitas', 'game', 'latihan', 'kuis', 'hasil', 'refleksi', 'petunjuk'];
+
+    const defaultState = {
+      currentPage: 'beranda',
+      materiTab: 0, // 0: Apersepsi & Video, 1: Membaca, 2: Menulis, 3: Mengartikan, 4: Pesan Pokok, 5: Menghafal
+      soundEnabled: true,
+      stars: 0,
+      hafalanChecked: {},
+      aktivitasDone: false,
+      gameBestScore: 0,
+      latihanIndex: 0,
+      latihanAnswers: {},
+      kuisQuestions: [],
+      kuisIndex: 0,
+      kuisAnswers: {},
+      kuisSubmitted: false,
+      kuisStartTime: null,
+      kuisDurationSec: 0,
+      refleksi: {
+        mood: '',
+        rating: 0,
+        sulit: '',
+        aksi: ''
+      }
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem('mpi_pai5_bab6_ripani');
+        if (saved) {
+          return { ...defaultState, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        console.warn('Gagal memuat localStorage:', e);
+      }
+      return { ...defaultState };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('mpi_pai5_bab6_ripani', JSON.stringify(state));
+      } catch (e) {
+        console.warn('Gagal menyimpan localStorage:', e);
+      }
+      updateTopBar();
+    }
+
+    /* =========================================================================
+       2. WEB AUDIO API (EFEK SUARA RAMAH ANAK TANPA URL EKSTERNAL)
+       ========================================================================= */
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function playTone(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === 'success') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+          osc.start(now);
+          osc.stop(now + 0.4);
+        } else if (type === 'error') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(180, now + 0.25);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        }
+      } catch (e) {}
+    }
+
+    // Narasi Suara Bahasa Indonesia / Arab menggunakan Web Speech API jika tersedia
+    function speakText(text, lang = 'id-ID') {
+      playTone('click');
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = lang;
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } else {
+        showModal('Info Audio', 'Perangkatmu belum mendukung fitur pembaca suara otomatis, silakan baca teks dengan tartil ya!', '🔊');
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      if (state.soundEnabled) playTone('click');
+    }
+
+    /* =========================================================================
+       3. MASKOT SVG KONSISTEN (ZAID & ZAHRA - FLAT DESIGN CERIA)
+       ========================================================================= */
+    function renderMascot(mood = 'happy', message = '') {
+      const expressions = {
+        happy: { mouth: 'M 42 62 Q 50 70 58 62', eye: 'M 38 48 Q 41 44 44 48 M 56 48 Q 59 44 62 48', badge: '😊' },
+        thinking: { mouth: 'M 44 64 Q 50 61 56 64', eye: 'M 38 47 A 2.5 2.5 0 1 1 43 47 M 56 47 A 2.5 2.5 0 1 1 61 47', badge: '🤔' },
+        proud: { mouth: 'M 40 60 Q 50 73 60 60 Z', eye: 'M 37 48 L 41 44 L 45 48 M 55 48 L 59 44 L 63 48', badge: '🌟' }
+      };
+      const exp = expressions[mood] || expressions.happy;
+
+      return `
+        <div class="flex flex-col sm:flex-row items-center gap-4 bg-white border-2 border-teal-300 rounded-3xl p-4 sm:p-5 shadow-sm mb-6">
+          <div class="relative shrink-0 w-24 h-24 sm:w-28 sm:h-28">
+            <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow">
+              <!-- Lingkaran Latar -->
+              <circle cx="50" cy="50" r="46" fill="#CCFBF1" stroke="#0F766E" stroke-width="3"/>
+              <!-- Baju Koko Zaid -->
+              <path d="M 24 92 C 24 74, 76 74, 76 92" fill="#0369A1"/>
+              <path d="M 44 74 L 50 86 L 56 74" fill="#FEF3C7"/>
+              <!-- Wajah -->
+              <circle cx="50" cy="52" r="22" fill="#FDE68A"/>
+              <!-- Peci Hijau -->
+              <path d="M 29 42 C 29 24, 71 24, 71 42 Z" fill="#0F766E"/>
+              <rect x="29" y="38" width="42" height="5" rx="2" fill="#F59E0B"/>
+              <!-- Mata & Mulut -->
+              <path d="${exp.eye}" stroke="#1E293B" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+              <path d="${exp.mouth}" stroke="#1E293B" stroke-width="2.8" fill="${mood === 'proud' ? '#F87171' : 'none'}" stroke-linecap="round"/>
+              <!-- Pipi Merona -->
+              <circle cx="35" cy="56" r="3" fill="#FCA5A5" opacity="0.7"/>
+              <circle cx="65" cy="56" r="3" fill="#FCA5A5" opacity="0.7"/>
+            </svg>
+            <span class="absolute -bottom-1 -right-1 text-2xl bg-white rounded-full p-1 shadow border border-teal-200">${exp.badge}</span>
+          </div>
+          <div class="flex-1 text-center sm:text-left">
+            <span class="inline-block bg-teal-100 text-teal-800 text-xs font-extrabold px-3 py-1 rounded-full mb-1">Zaid • Sahabat Belajarmu</span>
+            <p class="text-base sm:text-lg lg:text-xl font-semibold text-slate-800 leading-relaxed">${message}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       4. KONTEN DATA MATERI & BANK SOAL
+       ========================================================================= */
+    const mufradatData = [
+      { arab: 'قُلْ يٰٓاَهْلَ الْكِتٰبِ', arti: 'Katakanlah, "Wahai Ahli Kitab!"', surah: "Ali 'Imran: 64" },
+      { arab: 'تَعَالَوْا اِلٰى كَلِمَةٍ سَوَاۤءٍ', arti: 'Marilah menuju kepada satu kalimat (pegangan) yang sama', surah: "Ali 'Imran: 64" },
+      { arab: 'اَلَّا نَعْبُدَ اِلَّا اللّٰهَ', arti: 'Bahwa kita tidak menyembah selain Allah', surah: "Ali 'Imran: 64" },
+      { arab: 'وَلَا نُشْرِكَ بِهٖ شَيْـًٔا', arti: 'Dan kita tidak mempersekutukan-Nya dengan sesuatu pun', surah: "Ali 'Imran: 64" },
+      { arab: 'فَاِنْ تَوَلَّوْا فَقُوْلُوا اشْهَدُوْا بِاَنَّا مُسْلِمُوْنَ', arti: 'Jika mereka berpaling, katakanlah: "Saksikanlah bahwa kami orang muslim"', surah: "Ali 'Imran: 64" },
+      { arab: 'لَآ اِكْرَاهَ فِى الدِّيْنِ', arti: 'Tidak ada paksaan dalam (menganut) agama', surah: "Al-Baqarah: 256" },
+      { arab: 'قَدْ تَّبَيَّنَ الرُّشْدُ مِنَ الْغَيِّ', arti: 'Sesungguhnya telah jelas jalan yang benar dari jalan yang sesat', surah: "Al-Baqarah: 256" },
+      { arab: 'فَقَدِ اسْتَمْسَكَ بِالْعُرْوَةِ الْوُثْقٰى', arti: 'Maka sungguh ia telah berpegang pada tali yang sangat kuat', surah: "Al-Baqarah: 256" }
+    ];
+
+    const gameChunks = [
+      { id: 1, text: 'لَآ اِكْرَاهَ فِى الدِّيْنِ', hint: 'Potongan ke-1: Tidak ada paksaan dalam agama' },
+      { id: 2, text: 'قَدْ تَّبَيَّنَ الرُّشْدُ مِنَ الْغَيِّ', hint: 'Potongan ke-2: Telah jelas jalan benar dari yang sesat' },
+      { id: 3, text: 'فَمَنْ يَّكْفُرْ بِالطَّاغُوْتِ وَيُؤْمِنْۢ بِاللّٰهِ', hint: 'Potongan ke-3: Barang siapa ingkar kepada Tagut dan beriman kepada Allah' },
+      { id: 4, text: 'فَقَدِ اسْتَمْسَكَ بِالْعُرْوَةِ الْوُثْقٰى', hint: 'Potongan ke-4: Maka sungguh ia berpegang pada tali yang teguh' },
+      { id: 5, text: 'لَا انْفِصَامَ لَهَا ۗ وَاللّٰهُ سَمِيْعٌ عَلِيْمٌ', hint: 'Potongan ke-5: Yang tidak akan putus. Allah Maha Mendengar, Maha Mengetahui' }
+    ];
+
+    const latihanData = [
+      {
+        q: 'Perhatikan lafal: كَلِمَةٍ سَوَاۤءٍ — Apa arti dari potongan Q.S. Ali \'Imran/3: 64 tersebut?',
+        options: ['Kalimat (pegangan) yang sama', 'Tidak ada paksaan dalam agama', 'Tali yang sangat kuat', 'Jalan yang benar'],
+        correct: 0,
+        hint: 'Ingat kata "Sawa" yang berarti sama atau setara sebagai titik temu dalam dialog.',
+        explain: 'Benar! Kalimatun sawa artinya satu kalimat atau pegangan titik temu yang sama untuk hidup rukun.'
+      },
+      {
+        q: 'Dalam Q.S. Al-Baqarah/2: 256 terdapat lafal لَآ اِكْرَاهَ فِى الدِّيْنِ yang mengajarkan sikap...',
+        options: ['Memaksa teman mengikuti agama kita', 'Toleransi dan tidak memaksakan keyakinan', 'Mengikuti semua ibadah agama lain', 'Menjauhi tetangga yang berbeda suku'],
+        correct: 1,
+        hint: 'Perhatikan kata "La ikraha" yang artinya tidak ada paksaan.',
+        explain: 'Tepat sekali! Islam melarang memaksa orang lain dalam memeluk agama dan menjunjung tinggi toleransi.'
+      },
+      {
+        q: 'Pada lafal سَوَاۤءٍ بَيْنَنَا terdapat kasrah tanwin bertemu huruf ba (ب). Hukum bacaan tajwidnya adalah...',
+        options: ['Izhar Halqi', 'Idgham Bilaghunnah', 'Iqlab', 'Qalqalah'],
+        correct: 2,
+        hint: 'Bunyi tanwin berubah menjadi huruf mim (م) disertai dengung 2 harakat.',
+        explain: 'Hebat! Tanwin bertemu huruf Ba dibaca Iqlab (membalik bunyi menjadi mim dengan dengung).'
+      },
+      {
+        q: 'Bagaimana sikap anak muslim yang sesuai dengan Q.S. Ali \'Imran/3: 64 ketika terjadi perbedaan pendapat di kelas?',
+        options: ['Marah dan meninggalkan teman', 'Mengutamakan dialog dan musyawarah dengan santun', 'Mencari-cari kesalahan teman', 'Memaksakan kehendak sendiri'],
+        correct: 1,
+        hint: 'Ingat cara mencapai Kalimatun Sawa adalah dengan komunikasi yang baik.',
+        explain: 'Masya Allah, benar! Musyawarah dan dialog santun adalah kunci menjaga kedamaian.'
+      },
+      {
+        q: 'Perumpamaan orang yang ingkar kepada Tagut dan beriman kepada Allah dalam Q.S. Al-Baqarah/2: 256 adalah berpegang pada...',
+        options: ['Pohon yang tinggi menjulang', 'Tali yang sangat kuat dan tidak akan putus', 'Perahu di tengah lautan', 'Batu karang di tepi pantai'],
+        correct: 1,
+        hint: 'Arti dari lafal بِالْعُرْوَةِ الْوُثْقٰى لَا انْفِصَامَ لَهَا.',
+        explain: 'Sempurna! Al-\'Urwatul Wutsqa berarti tali yang sangat kuat dan tidak akan pernah putus.'
+      }
+    ];
+
+    const bankSoalKuis = [
+      {
+        q: 'Surah Ali \'Imran dalam Al-Qur\'an menempati urutan surah ke-... dan berjumlah ... ayat.',
+        options: ['Ke-2 dan 286 ayat', 'Ke-3 dan 200 ayat', 'Ke-4 dan 176 ayat', 'Ke-5 dan 120 ayat'],
+        correct: 1,
+        discuss: 'Surah Ali \'Imran (Keluarga Imran) adalah surah ke-3 dalam Al-Qur\'an yang terdiri dari 200 ayat dan tergolong Surah Madaniyah.'
+      },
+      {
+        q: 'Perhatikan potongan ayat berikut: أَلَّا نَعْبُدَ إِلَّا اللَّهَ وَلَا نُشْرِكَ بِهِ شَيْئًا. Perilaku yang sesuai dengan ayat tersebut adalah...',
+        options: ['Beribadah hanya kepada Allah dan menjauhi syirik', 'Membantu kerja bakti membersihkan selokan', 'Meminjamkan pensil kepada teman sebangku', 'Menghormati tamu yang datang ke rumah'],
+        correct: 0,
+        discuss: 'Ayat tersebut menegaskan tauhid: tidak menyembah selain Allah dan tidak menyekutukan-Nya dengan sesuatu pun.'
+      },
+      {
+        q: 'Arti dari potongan ayat لَآ اِكْرَاهَ فِى الدِّيْنِ pada Q.S. Al-Baqarah/2: 256 adalah...',
+        options: ['Tidak ada keraguan di dalamnya', 'Tidak ada paksaan dalam (menganut) agama', 'Allah Maha Mendengar lagi Maha Mengetahui', 'Saksikanlah bahwa kami orang muslim'],
+        correct: 1,
+        discuss: 'La ikraha fiddin menegaskan prinsip kebebasan beragama tanpa paksaan.'
+      },
+      {
+        q: 'Ahmad bersahabat akrab dengan Arnol yang berbeda agama. Ketika waktu salat tiba, Arnol mempersilakan Ahmad beribadah dengan tenang. Sikap Arnol mencerminkan...',
+        options: ['Persaingan dalam belajar', 'Toleransi dan saling menghormati antarumat beragama', 'Mencampuradukkan ajaran agama', 'Sikap acuh tak acuh terhadap teman'],
+        correct: 1,
+        discuss: 'Menghormati teman yang sedang menjalankan ibadah sesuai keyakinannya adalah wujud nyata toleransi.'
+      },
+      {
+        q: 'Pada potongan ayat كَلِمَةٍ سَوَاۤءٍ terdapat huruf ta marbuthah berharakat kasrah tanwin bertemu huruf sin (س). Hukum bacaannya adalah...',
+        options: ['Ikhfa Haqiqi (samar disertai dengung 2 harakat)', 'Izhar Halqi (dibaca jelas)', 'Idgham Mimi (melebur)', 'Mad Thabi\'i (panjang 2 harakat)'],
+        correct: 0,
+        discuss: 'Tanwin bertemu huruf Sin dibaca Ikhfa (samar disertai dengung sepanjang 2 harakat).'
+      },
+      {
+        q: 'Apa arti dari nama Surah Al-Baqarah?',
+        options: ['Keluarga Imran', 'Sapi Betina', 'Manusia', 'Pembukaan'],
+        correct: 1,
+        discuss: 'Al-Baqarah artinya Sapi Betina, merupakan surah ke-2 dalam Al-Qur\'an.'
+      },
+      {
+        q: 'Lanjutan dari potongan ayat berikut: قَدْ تَّبَيَّنَ الرُّشْدُ ... adalah...',
+        options: ['فِى الدِّيْنِ', 'مِنَ الْغَيِّ', 'سَمِيْعٌ عَلِيْمٌ', 'بَيْنَنَا وَبَيْنَكُمْ'],
+        correct: 1,
+        discuss: 'Bunyi lengkapnya: Qad tabayyanar-rusydu minal-ghayyi (Sesungguhnya telah jelas jalan yang benar dari jalan yang sesat).'
+      },
+      {
+        q: 'Saat melihat dua kelompok teman berselisih di halaman sekolah, sikap anak muslim yang meneladani Q.S. Ali \'Imran/3: 64 adalah...',
+        options: ['Merekam pertengkaran untuk ditonton', 'Ikut membela salah satu kelompok tanpa tahu masalahnya', 'Hadir sebagai pendamai dan mengajak berdialog dengan baik', 'Membiarkannya karena bukan urusan kita'],
+        correct: 2,
+        discuss: 'Anak muslim hadir sebagai pemberi solusi dan pendamai melalui dialog serta musyawarah.'
+      },
+      {
+        q: 'Iman yang hakiki dalam kehidupan sehari-hari dibuktikan dengan tiga hal, yaitu...',
+        options: ['Diyakini dalam hati, diucapkan dengan lisan, dan diamalkan dengan perbuatan', 'Dihafalkan, ditulis di buku, dan disimpan', 'Dibaca saat lomba saja', 'Diucapkan ketika ditanya guru saja'],
+        correct: 0,
+        discuss: 'Iman yang sejati mencakup keyakinan hati, ucapan lisan, dan pembuktian lewat amal perbuatan terpuji.'
+      },
+      {
+        q: 'Potongan akhir Q.S. Al-Baqarah/2: 256 berbunyi وَاللّٰهُ سَمِيْعٌ عَلِيْمٌ yang artinya...',
+        options: ['Allah Maha Pengasih lagi Maha Penyayang', 'Allah Maha Mendengar, Maha Mengetahui', 'Allah Maha Kuasa atas segala sesuatu', 'Allah Maha Pengampun lagi Maha Bijaksana'],
+        correct: 1,
+        discuss: 'Sami\'un berarti Maha Mendengar, dan \'Alimun berarti Maha Mengetahui.'
+      }
+    ];
+
+    /* =========================================================================
+       5. NAVIGASI & RENDER HALAMAN UTAMA
+       ========================================================================= */
+    function navigateTo(page) {
+      if (!PAGES.includes(page)) return;
+      playTone('click');
+      state.currentPage = page;
+      if (page === 'kuis' && state.kuisQuestions.length === 0) {
+        initShuffledKuis();
+      }
+      saveState();
+      renderPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stepPage(dir) {
+      const idx = PAGES.indexOf(state.currentPage);
+      const nextIdx = idx + dir;
+      if (nextIdx >= 0 && nextIdx < PAGES.length) {
+        navigateTo(PAGES[nextIdx]);
+      }
+    }
+
+    function updateTopBar() {
+      document.getElementById('global-stars').textContent = state.stars;
+      document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const target = btn.getAttribute('data-nav');
+        if (target === state.currentPage) {
+          btn.className = 'nav-btn touch-target px-3 sm:px-4 py-2 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-1.5 transition border-2 bg-teal-700 text-white border-teal-800 shadow-md scale-105';
+        } else {
+          btn.className = 'nav-btn touch-target px-3 sm:px-4 py-2 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-1.5 transition border-2 bg-white text-slate-700 border-teal-200 hover:bg-teal-100';
+        }
+      });
+
+      const idx = PAGES.indexOf(state.currentPage);
+      document.getElementById('btn-prev-page').disabled = idx <= 0;
+      document.getElementById('btn-next-page').disabled = idx >= PAGES.length - 1;
+    }
+
+    function renderPage() {
+      const container = document.getElementById('app-content');
+      updateTopBar();
+
+      switch (state.currentPage) {
+        case 'beranda': container.innerHTML = renderBeranda(); break;
+        case 'materi': container.innerHTML = renderMateri(); break;
+        case 'aktivitas': container.innerHTML = renderAktivitas(); initAktivitasEvents(); break;
+        case 'game': container.innerHTML = renderGame(); break;
+        case 'latihan': container.innerHTML = renderLatihan(); break;
+        case 'kuis': container.innerHTML = renderKuis(); break;
+        case 'hasil': container.innerHTML = renderHasil(); break;
+        case 'refleksi': container.innerHTML = renderRefleksi(); break;
+        case 'petunjuk': container.innerHTML = renderPetunjuk(); break;
+      }
+    }
+
+    /* =========================================================================
+       HALAMAN 1: BERANDA (COVER INTERAKTIF)
+       ========================================================================= */
+    function renderBeranda() {
+      return `
+        <section class="page-section islamic-pattern rounded-3xl border-4 border-teal-700 p-6 sm:p-10 shadow-xl relative overflow-hidden">
+          <!-- Badge Kurikulum -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <span class="bg-teal-700 text-white font-bold px-4 py-2 rounded-2xl text-sm sm:text-base shadow">
+              📚 Pendidikan Agama Islam & Budi Pekerti • SD Kelas 5 (Fase C)
+            </span>
+            <span class="bg-sky-700 text-white font-bold px-4 py-2 rounded-2xl text-sm sm:text-base shadow">
+              ⏱️ Alokasi Waktu: 4 x 35 Menit
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Kolom Kiri: Judul & CTA -->
+            <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+              <div class="inline-block bg-amber-100 border-2 border-amber-400 text-amber-900 font-extrabold px-4 py-1.5 rounded-full text-sm sm:text-base">
+                ✨ Bab 6 • Pembelajaran Mendalam (Mindful, Meaningful, Joyful)
+              </div>
+              <h2 class="text-3xl sm:text-5xl font-display font-bold text-slate-900 leading-tight">
+                Hidup Damai Dalam <span class="text-teal-700 underline decoration-amber-400 decoration-4">Kebersamaan</span>
+              </h2>
+              <p class="text-lg sm:text-xl text-slate-700 font-semibold leading-relaxed">
+                Mempelajari Q.S. Ali 'Imran/3: 64 dan Q.S. Al-Baqarah/2: 256: Membaca, Menulis, Mengartikan, Pesan Pokok, dan Menghafal untuk Mewujudkan Kerukunan.
+              </p>
+
+              <!-- Identitas Pembuat -->
+              <div class="bg-white/90 border-2 border-teal-200 rounded-2xl p-4 inline-flex items-center gap-3 shadow-sm">
+                <div class="w-12 h-12 rounded-xl bg-amber-500 text-white flex items-center justify-center text-2xl font-bold">👨‍🏫</div>
+                <div class="text-left">
+                  <p class="text-xs font-bold text-slate-500 uppercase">Penyusun Media Pembelajaran</p>
+                  <p class="text-lg font-display font-bold text-teal-900">M. Ripani, S.Pd</p>
+                </div>
+              </div>
+
+              <!-- Tombol MULAI Besar & Kontras -->
+              <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                <button onclick="navigateTo('materi')" class="touch-target w-full sm:w-auto px-10 py-5 rounded-3xl bg-amber-500 hover:bg-amber-600 text-white font-display font-bold text-2xl sm:text-3xl shadow-lg border-b-4 border-amber-700 active:scale-95 transition flex items-center justify-center gap-3">
+                  <span>🚀</span><span>MULAI BELAJAR</span>
+                </button>
+                <button onclick="navigateTo('petunjuk')" class="touch-target w-full sm:w-auto px-6 py-4 rounded-3xl bg-white hover:bg-sky-50 text-sky-800 border-2 border-sky-400 font-bold text-lg shadow active:scale-95 transition">
+                  📋 Petunjuk & Tujuan
+                </button>
+              </div>
+            </div>
+
+            <!-- Kolom Kanan: Ilustrasi SVG Kerukunan Nusantara & Maskot -->
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="bg-white p-5 rounded-3xl border-4 border-teal-600 shadow-lg w-full max-w-md text-center">
+                <svg viewBox="0 0 320 230" class="w-full h-auto rounded-2xl bg-sky-100">
+                  <!-- Langit & Awan -->
+                  <circle cx="265" cy="45" r="24" fill="#FDE047"/>
+                  <path d="M 35 55 Q 50 38 68 55 Q 84 42 96 58 L 30 58 Z" fill="#FFFFFF" opacity="0.9"/>
+                  <!-- Bukit Hijau -->
+                  <path d="M 0 175 Q 90 130 180 175 Q 250 140 320 170 L 320 230 L 0 230 Z" fill="#34D399"/>
+                  <path d="M 0 190 Q 160 155 320 195 L 320 230 L 0 230 Z" fill="#10B981"/>
+                  <!-- Siluet Kubah & Rumah Ibadah Harmoni -->
+                  <path d="M 135 145 C 135 115, 185 115, 185 145 Z" fill="#0F766E"/>
+                  <rect x="130" y="145" width="60" height="30" fill="#CCFBF1"/>
+                  <!-- 3 Karakter Anak Nusantara Bergandengan -->
+                  <!-- Anak 1 (Peci) -->
+                  <circle cx="95" cy="135" r="16" fill="#FDE68A"/>
+                  <path d="M 80 128 C 80 116, 110 116, 110 128 Z" fill="#0F766E"/>
+                  <rect x="78" y="152" width="34" height="36" rx="10" fill="#0369A1"/>
+                  <circle cx="90" cy="134" r="2" fill="#1E293B"/><circle cx="100" cy="134" r="2" fill="#1E293B"/>
+                  <path d="M 90 141 Q 95 146 100 141" stroke="#1E293B" stroke-width="2" fill="none"/>
+                  <!-- Anak 2 (Kerudung) -->
+                  <circle cx="160" cy="132" r="18" fill="#F59E0B"/>
+                  <circle cx="160" cy="134" r="14" fill="#FDE68A"/>
+                  <rect x="142" y="151" width="36" height="38" rx="10" fill="#D97706"/>
+                  <circle cx="155" cy="133" r="2" fill="#1E293B"/><circle cx="165" cy="133" r="2" fill="#1E293B"/>
+                  <path d="M 155 140 Q 160 145 165 140" stroke="#1E293B" stroke-width="2" fill="none"/>
+                  <!-- Anak 3 (Baju Adat) -->
+                  <circle cx="225" cy="135" r="16" fill="#FCD34D"/>
+                  <path d="M 210 125 L 225 113 L 240 125 Z" fill="#DC2626"/>
+                  <rect x="208" y="152" width="34" height="36" rx="10" fill="#0F766E"/>
+                  <circle cx="220" cy="134" r="2" fill="#1E293B"/><circle cx="230" cy="134" r="2" fill="#1E293B"/>
+                  <path d="M 220 141 Q 225 146 230 141" stroke="#1E293B" stroke-width="2" fill="none"/>
+                  <!-- Tangan Bergandengan -->
+                  <path d="M 112 165 L 142 165 M 178 165 L 208 165" stroke="#FDE68A" stroke-width="6" stroke-linecap="round"/>
+                </svg>
+                <p class="mt-3 font-display font-bold text-teal-800 text-lg">"Indahnya Hidup Rukun dalam Kebinekaan"</p>
+                <p class="text-sm text-slate-600">Bersama Zaid & Zahra, mari belajar mencintai kedamaian!</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* =========================================================================
+       HALAMAN 2: MATERI INTI (CHUNKING 6 TAB + VIDEO PEMBELAJARAN)
+       ========================================================================= */
+    function setMateriTab(idx) {
+      playTone('click');
+      state.materiTab = idx;
+      saveState();
+      renderPage();
+    }
+
+    function renderMateri() {
+      const tabs = [
+        '🌟 Apersepsi & Video',
+        'A. Membaca & Tajwid',
+        'B. Menulis Ayat',
+        'C. Mengartikan',
+        'D. Pesan Pokok',
+        'E. Menghafal'
+      ];
+
+      const tabButtons = tabs.map((label, i) => `
+        <button onclick="setMateriTab(${i})" class="touch-target px-4 py-3 rounded-2xl font-bold text-sm sm:text-base transition border-2 ${state.materiTab === i ? 'bg-sky-700 text-white border-sky-900 shadow' : 'bg-white text-slate-700 border-sky-200 hover:bg-sky-50'}">
+          ${label}
+        </button>
+      `).join('');
+
+      let bodyHtml = '';
+
+      if (state.materiTab === 0) {
+        // APERSEPSI, PERTANYAAN PEMANTIK & VIDEO YOUTUBE
+        bodyHtml = `
+          ${renderMascot('thinking', 'Assalamu\'alaikum teman-teman! Pernahkah kamu bekerja bakti atau belajar kelompok dengan teman yang berbeda suku atau agama? Yuk simak video dan kisah inspiratif berikut!')}
+          
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Video Pembelajaran YouTube -->
+            <div class="lg:col-span-7 bg-white p-5 rounded-3xl border-2 border-teal-200 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xl font-display font-bold text-teal-800">🎬 Video Pembelajaran Interaktif</h3>
+                <a href="https://youtu.be/eckJJjTDpT0?si=kfY1JL38FUTK5x39" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-sky-700 underline">Buka di YouTube ↗</a>
+              </div>
+              <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-900 border-2 border-slate-200">
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/eckJJjTDpT0" title="Video Pembelajaran PAI Kelas 5 Bab 6" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <p class="text-sm text-slate-600">Simak video dengan saksama (Mindful), lalu diskusikan pesan kebaikan yang kamu temukan!</p>
+            </div>
+
+            <!-- Kisah Nyata & Pertanyaan Pemantik -->
+            <div class="lg:col-span-5 space-y-4">
+              <div class="bg-amber-50 p-5 rounded-3xl border-2 border-amber-300 space-y-3">
+                <h3 class="text-xl font-display font-bold text-amber-900">🤝 Harmoni di Kampung Buton, Sikka</h3>
+                <p class="text-base sm:text-lg text-slate-800">
+                  Setiap Hari Raya Idul Adha di Masjid Al-Hidayah Kampung Buton, Kabupaten Sikka, warga non-Muslim turut membantu sebagai panitia pemotongan dan pembagian daging kurban dengan penuh suka cita.
+                </p>
+              </div>
+
+              <div class="bg-sky-50 p-5 rounded-3xl border-2 border-sky-300 space-y-3">
+                <h3 class="text-xl font-display font-bold text-sky-900">💡 Pertanyaan Pemantik</h3>
+                <p class="text-base sm:text-lg font-semibold text-slate-800">Menurutmu, bagaimana cara menjaga persahabatan tetap damai walau berbeda keyakinan?</p>
+                <div class="flex flex-col gap-2 pt-1">
+                  <button onclick="showModal('Hebat Sekali! 🌟', 'Benar! Saling menghormati ibadah teman dan bekerja sama dalam kebaikan adalah kunci hidup damai.', '🤝')" class="touch-target text-left px-4 py-3 rounded-2xl bg-white border-2 border-sky-300 hover:bg-sky-100 font-bold text-slate-800">
+                    1. Saling menghormati dan bekerja sama
+                  </button>
+                  <button onclick="showModal('Coba Pikirkan Lagi 🤔', 'Jika kita memaksakan pendapat, teman bisa sedih dan terjadi pertengkaran. Yuk pilih sikap yang ramah!', '💬')" class="touch-target text-left px-4 py-3 rounded-2xl bg-white border-2 border-sky-300 hover:bg-sky-100 font-bold text-slate-800">
+                    2. Memaksa teman mengikuti cara kita
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.materiTab === 1) {
+        // A. MEMBACA & TAJWID
+        bodyHtml = `
+          ${renderMascot('happy', 'Sebelum membaca Al-Qur\'an, yuk luruskan niat, berwudu, dan awali dengan Ta\'awudz serta Basmalah! Klik tombol Dengarkan untuk menyimak bacaan.')}
+          
+          <div class="space-y-6">
+            <!-- Surah Ali 'Imran/3: 64 -->
+            <div class="bg-white p-6 rounded-3xl border-2 border-teal-300 shadow-sm space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-teal-100 pb-3">
+                <div>
+                  <span class="bg-teal-100 text-teal-800 font-bold px-3 py-1 rounded-full text-sm">Surah ke-3 • Madaniyah • 200 Ayat</span>
+                  <h3 class="text-2xl font-display font-bold text-teal-900 mt-1">1. Q.S. Ali 'Imran / 3 : 64</h3>
+                </div>
+                <button onclick="speakText('Qul yaa ahlal kitaabi ta aalau ilaa kalimatin sawaa im bainanaa wa bainakum allaa na buda illallaaha wa laa nusyrika bihii syai aa, wa laa yattakhidza ba dunaa ba dhan arbaabam min duunillaah, fa in tawallau faquulusy haduu bi annaa muslimuun')" class="touch-target px-5 py-3 rounded-2xl bg-amber-500 text-white font-bold flex items-center gap-2 shadow active:scale-95">
+                  <span>🔊</span><span>Dengarkan Bacaan</span>
+                </button>
+              </div>
+              <p class="arabic-text text-3xl sm:text-4xl text-right text-slate-900 bg-teal-50/70 p-5 rounded-2xl border border-teal-200">
+                قُلْ يٰٓاَهْلَ الْكِتٰبِ تَعَالَوْا اِلٰى كَلِمَةٍ سَوَاۤءٍۢ بَيْنَنَا وَبَيْنَكُمْ اَلَّا نَعْبُدَ اِلَّا اللّٰهَ وَلَا نُشْرِكَ بِهٖ شَيْـًٔا وَّلَا يَتَّخِذَ بَعْضُنَا بَعْضًا اَرْبَابًا مِّنْ دُوْنِ اللّٰهِ ۗ فَاِنْ تَوَلَّوْا فَقُوْلُوا اشْهَدُوْا بِاَنَّا مُسْلِمُوْنَ
+              </p>
+              <!-- Bedah Tajwid -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
+                <div class="bg-sky-50 p-4 rounded-2xl border border-sky-200">
+                  <p class="arabic-text text-2xl text-sky-900 font-bold">يٰٓاَهْلَ</p>
+                  <p class="font-bold text-sky-800 text-sm">Mad Jaiz Munfasil</p>
+                  <p class="text-sm text-slate-700">Huruf Ya dibaca panjang 3–5 harakat.</p>
+                </div>
+                <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200">
+                  <p class="arabic-text text-2xl text-amber-900 font-bold">كَلِمَةٍ سَوَاۤءٍ</p>
+                  <p class="font-bold text-amber-800 text-sm">Ikhfa Haqiqi</p>
+                  <p class="text-sm text-slate-700">Tanwin bertemu Sin (س), dibaca samar berdengung 2 harakat.</p>
+                </div>
+                <div class="bg-teal-50 p-4 rounded-2xl border border-teal-200">
+                  <p class="arabic-text text-2xl text-teal-900 font-bold">سَوَاۤءٍۢ بَيْنَنَا</p>
+                  <p class="font-bold text-teal-800 text-sm">Iqlab</p>
+                  <p class="text-sm text-slate-700">Kasrah tanwin bertemu Ba (ب), bunyi berubah seperti Mim 2 harakat.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Surah Al-Baqarah/2: 256 -->
+            <div class="bg-white p-6 rounded-3xl border-2 border-sky-300 shadow-sm space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-sky-100 pb-3">
+                <div>
+                  <span class="bg-sky-100 text-sky-800 font-bold px-3 py-1 rounded-full text-sm">Surah ke-2 • Madaniyah • Sapi Betina</span>
+                  <h3 class="text-2xl font-display font-bold text-sky-900 mt-1">2. Q.S. Al-Baqarah / 2 : 256</h3>
+                </div>
+                <button onclick="speakText('Laa ikraaha fid diin, qad tabayyanar rusydu minal ghayy, famay yakfur bith thaaghuuti wa yu mim billaahi faqadistamsaka bil urwatil wutsqaa lanfishaama lahaa, wallaahu samii un aliim')" class="touch-target px-5 py-3 rounded-2xl bg-amber-500 text-white font-bold flex items-center gap-2 shadow active:scale-95">
+                  <span>🔊</span><span>Dengarkan Bacaan</span>
+                </button>
+              </div>
+              <p class="arabic-text text-3xl sm:text-4xl text-right text-slate-900 bg-sky-50/70 p-5 rounded-2xl border border-sky-200">
+                لَآ اِكْرَاهَ فِى الدِّيْنِۗ قَدْ تَّبَيَّنَ الرُّشْدُ مِنَ الْغَيِّ ۚ فَمَنْ يَّكْفُرْ بِالطَّاغُوْتِ وَيُؤْمِنْۢ بِاللّٰهِ فَقَدِ اسْتَمْسَكَ بِالْعُرْوَةِ الْوُثْقٰى لَا انْفِصَامَ لَهَا ۗوَاللّٰهُ سَمِيْعٌ عَلِيْمٌ
+              </p>
+              <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200">
+                <p class="font-bold text-amber-900">💡 Catatan Tajwid Penting:</p>
+                <p class="text-base text-slate-800">Pada lafal <span class="arabic-text text-xl font-bold px-1">لَآ اِكْرَاهَ</span>, huruf Lam dibaca panjang 3–5 harakat karena bertemu Hamzah di kata berbeda (Mad Jaiz Munfasil).</p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.materiTab === 2) {
+        // B. MENULIS AYAT (SUSUN KATA ARAB INTERAKTIF)
+        bodyHtml = `
+          ${renderMascot('happy', 'Menulis huruf Al-Qur\'an dimulai dari sebelah kanan dengan tenang dan sabar. Ayo berlatih menyalin dan menyusun potongan ayat di bawah ini!')}
+          <div class="bg-white p-6 rounded-3xl border-2 border-teal-300 space-y-5">
+            <h3 class="text-2xl font-display font-bold text-teal-900">✍️ Panduan & Latihan Menyalin Ayat</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-teal-50 border border-teal-200 space-y-2">
+                <p class="font-bold text-teal-900">Potongan Q.S. Ali 'Imran/3: 64</p>
+                <p class="arabic-text text-2xl text-right bg-white p-3 rounded-xl border">قُلْ يٰٓاَهْلَ الْكِتٰبِ تَعَالَوْا اِلٰى كَلِمَةٍ سَوَاۤءٍ</p>
+                <input type="text" dir="rtl" placeholder="Ketik/salin lafal Arab di sini..." class="arabic-text text-2xl w-full p-3 rounded-xl border-2 border-teal-400 focus:outline-none focus:border-amber-500" />
+              </div>
+              <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-2">
+                <p class="font-bold text-sky-900">Potongan Q.S. Al-Baqarah/2: 256</p>
+                <p class="arabic-text text-2xl text-right bg-white p-3 rounded-xl border">لَآ اِكْرَاهَ فِى الدِّيْنِۗ قَدْ تَّبَيَّنَ الرُّشْدُ مِنَ الْغَيِّ</p>
+                <input type="text" dir="rtl" placeholder="Ketik/salin lafal Arab di sini..." class="arabic-text text-2xl w-full p-3 rounded-xl border-2 border-sky-400 focus:outline-none focus:border-amber-500" />
+              </div>
+            </div>
+            <div class="bg-amber-50 p-4 rounded-2xl border border-amber-300 flex flex-wrap items-center justify-between gap-3">
+              <p class="text-base font-semibold text-amber-950">Sudah mencoba menyalin di layar dan buku tulismu?</p>
+              <button onclick="addStarReward(5, 'Masya Allah! Kamu rajin berlatih menulis huruf Al-Qur\'an dengan rapi.')" class="touch-target px-5 py-3 rounded-2xl bg-amber-500 text-white font-bold shadow active:scale-95">
+                ✅ Selesai Menulis (+5 ⭐)
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (state.materiTab === 3) {
+        // C. MENGARTIKAN (KARTU MUFRADAT & TERJEMAH)
+        const cards = mufradatData.map(item => `
+          <div class="bg-white p-4 rounded-2xl border-2 border-teal-200 hover:border-amber-400 transition shadow-sm flex flex-col justify-between">
+            <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full self-start">${item.surah}</span>
+            <p class="arabic-text text-2xl sm:text-3xl text-right text-slate-900 my-3">${item.arab}</p>
+            <p class="text-base font-bold text-sky-900 border-t border-slate-100 pt-2">${item.arti}</p>
+          </div>
+        `).join('');
+
+        bodyHtml = `
+          ${renderMascot('happy', 'Memahami arti per kata (Mufradat) membantu kita meresapi pesan indah dari Allah Swt. Yuk pelajari arti potongan ayat berikut!')}
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            ${cards}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-teal-50 p-5 rounded-3xl border-2 border-teal-300">
+              <h4 class="font-display font-bold text-xl text-teal-900 mb-2">Terjemah Q.S. Ali 'Imran/3: 64</h4>
+              <p class="text-base sm:text-lg text-slate-800">"Katakanlah (Muhammad), 'Wahai Ahli Kitab! Marilah (kita) menuju kepada satu kalimat (pegangan) yang sama antara kami dan kamu, bahwa kita tidak menyembah selain Allah dan kita tidak mempersekutukan-Nya dengan sesuatu pun, dan bahwa kita tidak menjadikan satu sama lain tuhan-tuhan selain Allah. Jika mereka berpaling maka katakanlah (kepada mereka), Saksikanlah, bahwa kami adalah orang muslim.'"</p>
+            </div>
+            <div class="bg-sky-50 p-5 rounded-3xl border-2 border-sky-300">
+              <h4 class="font-display font-bold text-xl text-sky-900 mb-2">Terjemah Q.S. Al-Baqarah/2: 256</h4>
+              <p class="text-base sm:text-lg text-slate-800">"Tidak ada paksaan dalam (menganut) agama (Islam), sesungguhnya telah jelas (perbedaan) antara jalan yang benar dengan jalan yang sesat. Barang siapa ingkar kepada Tagut dan beriman kepada Allah, maka sungguh, dia telah berpegang (teguh) pada tali yang sangat kuat yang tidak akan putus. Allah Maha Mendengar, Maha Mengetahui."</p>
+            </div>
+          </div>
+        `;
+      } else if (state.materiTab === 4) {
+        // D. PESAN POKOK & KISAH TELADAN
+        bodyHtml = `
+          ${renderMascot('proud', 'Islam adalah agama yang ramah, bukan yang marah-marah! Mari kita pelajari 4 pilar pesan pokok dari kedua ayat mulia ini.')}
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+            <div class="bg-white p-6 rounded-3xl border-l-8 border-teal-600 shadow-sm space-y-2">
+              <h3 class="text-xl font-display font-bold text-teal-900">1. Mencari Titik Temu (Kalimatun Sawa)</h3>
+              <p class="text-base sm:text-lg text-slate-700">Mengutamakan persamaan dan titik temu melalui <strong>dialog, diskusi, dan musyawarah</strong> secara santun agar terhindar dari perpecahan.</p>
+            </div>
+            <div class="bg-white p-6 rounded-3xl border-l-8 border-sky-600 shadow-sm space-y-2">
+              <h3 class="text-xl font-display font-bold text-sky-900">2. Tidak Menyekutukan Allah (Tauhid)</h3>
+              <p class="text-base sm:text-lg text-slate-700">Menjaga kemurnian akidah dengan hanya menyembah Allah Swt. dan tidak menjadikan makhluk sebagai sesembahan.</p>
+            </div>
+            <div class="bg-white p-6 rounded-3xl border-l-8 border-amber-500 shadow-sm space-y-2">
+              <h3 class="text-xl font-display font-bold text-amber-900">3. Toleransi & Tidak Memaksa</h3>
+              <p class="text-base sm:text-lg text-slate-700">Menghormati pemeluk agama lain yang memiliki kitab, tempat ibadah, dan hari besar masing-masing. <em>"Untukmu agamamu, dan untukku agamaku"</em> (Q.S. Al-Kafirun: 6).</p>
+            </div>
+            <div class="bg-white p-6 rounded-3xl border-l-8 border-emerald-600 shadow-sm space-y-2">
+              <h3 class="text-xl font-display font-bold text-emerald-900">4. Berpegang Teguh pada Agama Allah</h3>
+              <p class="text-base sm:text-lg text-slate-700">Meyakini kebenaran Islam dalam hati, mengucapkannya dengan lisan, dan mengamalkannya melalui akhlak mulia setiap hari.</p>
+            </div>
+          </div>
+
+          <div class="bg-amber-50 p-6 rounded-3xl border-2 border-amber-300">
+            <h4 class="text-xl font-display font-bold text-amber-900 mb-2">💖 Kisah Penyejuk Hati: Kelembutan Rasulullah di Kota Thaif</h4>
+            <p class="text-base sm:text-lg text-slate-800">
+              Saat berdakwah ke Thaif, Nabi Muhammad saw. ditolak dan dilukai hingga berdarah. Malaikat Jibril menawarkan untuk membalikkan gunung kepada penduduk Thaif, namun Nabi tersenyum lembut dan menolak: <em>"Jangan wahai Jibril, mereka belum tahu. Aku berdoa kelak anak cucu mereka menjadi orang yang beriman."</em>
+            </p>
+          </div>
+        `;
+      } else {
+        // E. MENGHAFAL (INTERAKTIF SEMBUNYIKAN AYAT & CEKLIS)
+        const hafalanList = [
+          { id: 'h1', surah: "Ali 'Imran: 64 (Bagian 1)", arab: 'قُلْ يٰٓاَهْلَ الْكِتٰبِ تَعَالَوْا اِلٰى كَلِمَةٍ سَوَاۤءٍۢ بَيْنَنَا وَبَيْنَكُمْ' },
+          { id: 'h2', surah: "Ali 'Imran: 64 (Bagian 2)", arab: 'اَلَّا نَعْبُدَ اِلَّا اللّٰهَ وَلَا نُشْرِكَ بِهٖ شَيْـًٔا وَّلَا يَتَّخِذَ بَعْضُنَا بَعْضًا اَرْبَابًا مِّنْ دُوْنِ اللّٰهِ' },
+          { id: 'h3', surah: "Ali 'Imran: 64 (Bagian 3)", arab: 'فَاِنْ تَوَلَّوْا فَقُوْلُوا اشْهَدُوْا بِاَنَّا مُسْلِمُوْنَ' },
+          { id: 'h4', surah: "Al-Baqarah: 256 (Bagian 1)", arab: 'لَآ اِكْرَاهَ فِى الدِّيْنِۗ قَدْ تَّبَيَّنَ الرُّشْدُ مِنَ الْغَيِّ' },
+          { id: 'h5', surah: "Al-Baqarah: 256 (Bagian 2)", arab: 'فَمَنْ يَّكْفُرْ بِالطَّاغُوْتِ وَيُؤْمِنْۢ بِاللّٰهِ فَقَدِ اسْتَمْسَكَ بِالْعُرْوَةِ الْوُثْقٰى لَا انْفِصَامَ لَهَا ۗوَاللّٰهُ سَمِيْعٌ عَلِيْمٌ' }
+        ];
+
+        const rows = hafalanList.map(item => {
+          const checked = !!state.hafalanChecked[item.id];
+          return `
+            <div class="bg-white p-5 rounded-2xl border-2 ${checked ? 'border-emerald-500 bg-emerald-50/40' : 'border-teal-200'} flex flex-col md:flex-row items-center justify-between gap-4">
+              <div class="flex-1 w-full">
+                <span class="text-xs font-bold text-teal-800 bg-teal-100 px-3 py-1 rounded-full">${item.surah}</span>
+                <p id="ayat-box-${item.id}" class="arabic-text text-2xl sm:text-3xl text-right text-slate-900 mt-2 transition">${item.arab}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 w-full md:w-auto justify-end">
+                <button onclick="toggleBlurAyat('${item.id}')" class="touch-target px-4 py-2 rounded-2xl bg-sky-100 text-sky-900 font-bold border border-sky-300 text-sm">
+                  👁️ Tutup/Buka
+                </button>
+                <button onclick="toggleHafal('${item.id}')" class="touch-target px-4 py-2 rounded-2xl font-bold text-sm border-2 ${checked ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-amber-100 text-amber-900 border-amber-400'}">
+                  ${checked ? '✅ Sudah Hafal' : '⬜ Tandai Hafal'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        bodyHtml = `
+          ${renderMascot('happy', 'Gunakan tombol "Tutup/Buka" untuk menguji hafalanmu tanpa melihat teks, lalu centang jika sudah lancar!')}
+          <div class="space-y-4">${rows}</div>
+        `;
+      }
+
+      return `
+        <section class="page-section space-y-6">
+          <div class="flex flex-wrap gap-2 justify-center bg-white p-3 rounded-3xl border-2 border-teal-200 shadow-sm">
+            ${tabButtons}
+          </div>
+          ${bodyHtml}
+        </section>
+      `;
+    }
+
+    function toggleBlurAyat(id) {
+      playTone('click');
+      const el = document.getElementById('ayat-box-' + id);
+      if (el) el.classList.toggle('blur-md');
+    }
+
+    function toggleHafal(id) {
+      const wasChecked = !!state.hafalanChecked[id];
+      state.hafalanChecked[id] = !wasChecked;
+      if (!wasChecked) {
+        state.stars += 2;
+        playTone('success');
+      } else {
+        playTone('click');
+      }
+      saveState();
+      renderPage();
+    }
+
+    /* =========================================================================
+       HALAMAN 3: AKTIVITAS INTERAKTIF (MATCHING LAFAL & ARTI)
+       ========================================================================= */
+    let selectedLeft = null;
+    let matchedPairs = [];
+
+    const matchingPairs = [
+      { id: 'm1', arab: 'كَلِمَةٍ سَوَاۤءٍ', arti: 'Kalimat (pegangan) yang sama' },
+      { id: 'm2', arab: 'لَآ اِكْرَاهَ فِى الدِّيْنِ', arti: 'Tidak ada paksaan dalam agama' },
+      { id: 'm3', arab: 'بِالْعُرْوَةِ الْوُثْقٰى', arti: 'Dengan tali yang sangat kuat' },
+      { id: 'm4', arab: 'سَمِيْعٌ عَلِيْمٌ', arti: 'Maha Mendengar, Maha Mengetahui' }
+    ];
+
+    function renderAktivitas() {
+      const shuffledArti = [...matchingPairs].sort((a, b) => a.arti.localeCompare(b.arti));
+
+      return `
+        <section class="page-section space-y-6">
+          ${renderMascot('thinking', 'Ayo pasangkan potongan ayat di sebelah kiri dengan artinya yang tepat di sebelah kanan! Klik kartu Arab terlebih dahulu, lalu klik kartu Artinya.')}
+
+          <div class="bg-white p-6 rounded-3xl border-2 border-teal-300 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <h2 class="text-2xl font-display font-bold text-teal-900">🎯 Aktivitas Matching: Lafal & Arti</h2>
+              <button onclick="resetAktivitas()" class="touch-target px-4 py-2 rounded-2xl bg-slate-100 border-2 border-slate-300 font-bold text-slate-700">🔄 Ulangi</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Kolom Lafal Arab -->
+              <div class="space-y-3">
+                <p class="font-bold text-teal-800 text-center bg-teal-50 py-2 rounded-xl">1. Pilih Potongan Ayat</p>
+                ${matchingPairs.map(p => {
+                  const isDone = matchedPairs.includes(p.id);
+                  const isSel = selectedLeft === p.id;
+                  return `
+                    <button onclick="selectLeftMatch('${p.id}')" ${isDone ? 'disabled' : ''} class="touch-target w-full p-4 rounded-2xl border-2 arabic-text text-2xl sm:text-3xl text-center transition ${isDone ? 'bg-emerald-100 border-emerald-500 text-emerald-900 opacity-75' : isSel ? 'bg-amber-100 border-amber-500 scale-102 shadow-md' : 'bg-white border-teal-200 hover:bg-teal-50'}">
+                      ${isDone ? '✅ ' : ''}${p.arab}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Kolom Arti -->
+              <div class="space-y-3">
+                <p class="font-bold text-sky-800 text-center bg-sky-50 py-2 rounded-xl">2. Pilih Terjemahannya</p>
+                ${shuffledArti.map(p => {
+                  const isDone = matchedPairs.includes(p.id);
+                  return `
+                    <button onclick="selectRightMatch('${p.id}')" ${isDone ? 'disabled' : ''} class="touch-target w-full p-4 rounded-2xl border-2 font-bold text-base sm:text-lg text-center transition ${isDone ? 'bg-emerald-100 border-emerald-500 text-emerald-900 opacity-75' : 'bg-white border-sky-200 hover:bg-sky-50 text-slate-800'}">
+                      ${isDone ? '✅ ' : ''}${p.arti}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div id="match-feedback" class="mt-6 text-center font-bold text-lg text-teal-800">
+              Pasangan ditemukan: ${matchedPairs.length} / ${matchingPairs.length}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function initAktivitasEvents() {}
+
+    function selectLeftMatch(id) {
+      playTone('click');
+      selectedLeft = id;
+      renderPage();
+    }
+
+    function selectRightMatch(rightId) {
+      if (!selectedLeft) {
+        showModal('Pilih Ayat Dulu 👆', 'Silakan klik salah satu potongan ayat Arab di kolom kiri terlebih dahulu ya!', '💡');
+        return;
+      }
+      if (selectedLeft === rightId) {
+        playTone('success');
+        matchedPairs.push(rightId);
+        selectedLeft = null;
+        if (matchedPairs.length === matchingPairs.length && !state.aktivitasDone) {
+          state.aktivitasDone = true;
+          state.stars += 10;
+          saveState();
+          showModal('Luar Biasa! 🎉', 'Semua pasangan ayat dan artinya berhasil kamu jodohkan dengan tepat! Kamu mendapat +10 Bintang.', '🏆');
+        }
+        renderPage();
+      } else {
+        playTone('error');
+        selectedLeft = null;
+        renderPage();
+        showModal('Belum Tepat 🤔', 'Coba perhatikan kembali kata kuncinya dan pasangkan ulang ya!', '🔄');
+      }
+    }
+
+    function resetAktivitas() {
+      playTone('click');
+      selectedLeft = null;
+      matchedPairs = [];
+      renderPage();
+    }
+
+    /* =========================================================================
+       HALAMAN 4: GAME EDUKASI (SUSUN AYAT BERANTAI + TIMER & SKOR)
+       ========================================================================= */
+    let gamePool = [];
+    let gameSelected = [];
+    let gameSeconds = 0;
+    let gameTimerInterval = null;
+    let gameRunning = false;
+
+    function startGame() {
+      playTone('click');
+      gamePool = [...gameChunks].sort(() => Math.random() - 0.5);
+      gameSelected = [];
+      gameSeconds = 0;
+      gameRunning = true;
+      clearInterval(gameTimerInterval);
+      gameTimerInterval = setInterval(() => {
+        if (gameRunning && state.currentPage === 'game') {
+          gameSeconds++;
+          const el = document.getElementById('game-timer');
+          if (el) el.textContent = gameSeconds + ' dtk';
+        }
+      }, 1000);
+      renderPage();
+    }
+
+    function pickGameChunk(id) {
+      if (!gameRunning) return;
+      const expectedId = gameSelected.length + 1;
+      if (id === expectedId) {
+        playTone('success');
+        const item = gamePool.find(x => x.id === id);
+        gameSelected.push(item);
+        gamePool = gamePool.filter(x => x.id !== id);
+
+        if (gameSelected.length === gameChunks.length) {
+          gameRunning = false;
+          clearInterval(gameTimerInterval);
+          const score = Math.max(50, 100 - Math.floor(gameSeconds / 3) * 5);
+          if (score > state.gameBestScore) state.gameBestScore = score;
+          state.stars += 10;
+          saveState();
+          showModal('Selamat! Ayat Tersusun Sempurna 🌟', `Kamu menyusun Q.S. Al-Baqarah/2: 256 dalam waktu ${gameSeconds} detik dengan skor ${score}! (+10 Bintang)`, '🎮');
+        }
+        renderPage();
+      } else {
+        playTone('error');
+        const nextHint = gameChunks.find(x => x.id === expectedId)?.hint || '';
+        showModal('Urutan Belum Tepat 💡', `Petunjuk untuk potongan ke-${expectedId}: ${nextHint}`, '🧩');
+      }
+    }
+
+    function renderGame() {
+      if (!gameRunning && gameSelected.length === 0) {
+        return `
+          <section class="page-section space-y-6">
+            ${renderMascot('proud', 'Ayo bermain "Susun Ayat Berantai"! Klik potongan Q.S. Al-Baqarah/2: 256 mulai dari bagian pertama hingga akhir secara berurutan.')}
+            <div class="bg-white p-8 rounded-3xl border-4 border-amber-400 text-center space-y-5 shadow-md">
+              <div class="text-6xl">🧩</div>
+              <h2 class="text-3xl font-display font-bold text-slate-900">Game Susun Q.S. Al-Baqarah / 2 : 256</h2>
+              <p class="text-lg text-slate-700 max-w-xl mx-auto">Susun 5 potongan ayat menjadi satu ayat yang utuh dari kanan ke kiri. Semakin cepat kamu menyusunnya, semakin tinggi skormu!</p>
+              <p class="font-bold text-teal-800">Skor Terbaikmu: ${state.gameBestScore}</p>
+              <button onclick="startGame()" class="touch-target px-10 py-4 rounded-3xl bg-amber-500 hover:bg-amber-600 text-white font-display font-bold text-2xl shadow-lg active:scale-95 transition">
+                ▶️ MULAI PERMAINAN
+              </button>
+            </div>
+          </section>
+        `;
+      }
+
+      return `
+        <section class="page-section space-y-6">
+          <div class="bg-white p-5 rounded-3xl border-2 border-teal-300 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-display font-bold text-teal-900">🧩 Susun Potongan Ayat (1 → 5)</h2>
+              <p class="text-sm text-slate-600">Klik potongan ayat di kotak bawah sesuai urutan yang benar!</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="bg-sky-100 border-2 border-sky-400 px-4 py-2 rounded-2xl font-bold text-sky-900">
+                ⏱️ Waktu: <span id="game-timer">${gameSeconds} dtk</span>
+              </div>
+              <button onclick="startGame()" class="touch-target px-4 py-2 rounded-2xl bg-slate-100 border-2 border-slate-300 font-bold text-slate-700">🔄 Acak Ulang</button>
+            </div>
+          </div>
+
+          <!-- Area Hasil Susunan -->
+          <div class="bg-teal-50 p-5 rounded-3xl border-2 border-dashed border-teal-500 min-h-[140px] space-y-3">
+            <p class="text-sm font-bold text-teal-800">Hasil Susunan Ayat (${gameSelected.length}/${gameChunks.length}):</p>
+            <div class="flex flex-wrap flex-row-reverse gap-3">
+              ${gameSelected.map((item, i) => `
+                <div class="bg-white border-2 border-emerald-500 px-4 py-3 rounded-2xl shadow-sm anim-bounce">
+                  <span class="text-xs font-bold text-emerald-700 block text-left">Bagian ${i + 1}</span>
+                  <span class="arabic-text text-2xl sm:text-3xl text-slate-900">${item.text}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Pilihan Potongan Acak -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${gamePool.map(item => `
+              <button onclick="pickGameChunk(${item.id})" class="touch-target p-4 rounded-2xl bg-white border-2 border-amber-400 hover:bg-amber-50 shadow-sm active:scale-95 transition text-right">
+                <span class="arabic-text text-2xl sm:text-3xl text-slate-900">${item.text}</span>
+              </button>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    /* =========================================================================
+       HALAMAN 5: LATIHAN DENGAN FEEDBACK LANGSUNG (ASESMEN FOR LEARNING)
+       ========================================================================= */
+    function renderLatihan() {
+      const idx = state.latihanIndex;
+      const item = latihanData[idx];
+      const userAns = state.latihanAnswers[idx];
+
+      return `
+        <section class="page-section space-y-6">
+          ${renderMascot('happy', 'Ayo uji pemahamanmu lewat 5 soal latihan! Jika belum tepat, Zaid akan memberimu petunjuk agar kamu bisa mencoba lagi.')}
+
+          <div class="bg-white p-6 sm:p-8 rounded-3xl border-2 border-teal-300 shadow-sm space-y-6">
+            <div class="flex items-center justify-between border-b pb-3">
+              <span class="bg-sky-100 text-sky-900 font-bold px-4 py-1.5 rounded-full">Latihan Soal ${idx + 1} dari ${latihanData.length}</span>
+              <div class="flex gap-1.5">
+                ${latihanData.map((_, i) => `
+                  <button onclick="state.latihanIndex=${i}; renderPage();" class="w-10 h-10 rounded-xl font-bold border-2 ${i === idx ? 'bg-teal-700 text-white border-teal-900' : state.latihanAnswers[i] === latihanData[i].correct ? 'bg-emerald-100 text-emerald-900 border-emerald-500' : 'bg-slate-100 text-slate-700 border-slate-300'}">${i + 1}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 leading-relaxed">${item.q}</h3>
+
+            <div class="grid grid-cols-1 gap-3">
+              ${item.options.map((opt, optIdx) => {
+                let btnStyle = 'bg-white border-slate-300 hover:bg-teal-50 text-slate-800';
+                let icon = ['A', 'B', 'C', 'D'][optIdx];
+                if (userAns !== undefined) {
+                  if (optIdx === item.correct && userAns === optIdx) {
+                    btnStyle = 'bg-emerald-100 border-emerald-600 text-emerald-950 anim-bounce';
+                    icon = '✓';
+                  } else if (userAns === optIdx && optIdx !== item.correct) {
+                    btnStyle = 'bg-rose-100 border-rose-500 text-rose-950 anim-shake';
+                    icon = '✗';
+                  }
+                }
+                return `
+                  <button onclick="answerLatihan(${optIdx})" class="touch-target p-4 rounded-2xl border-2 text-left font-bold text-base sm:text-lg flex items-center gap-4 transition ${btnStyle}">
+                    <span class="w-10 h-10 rounded-xl bg-teal-700 text-white flex items-center justify-center shrink-0">${icon}</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${userAns !== undefined ? `
+              <div class="p-5 rounded-2xl border-2 ${userAns === item.correct ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-amber-50 border-amber-400 text-amber-950'}">
+                <p class="font-display font-bold text-lg mb-1">${userAns === item.correct ? '🎉 Jawaban Benar!' : '💡 Petunjuk Korektif — Yuk Coba Lagi!'}</p>
+                <p class="text-base sm:text-lg">${userAns === item.correct ? item.explain : item.hint}</p>
+              </div>
+            ` : ''}
+          </div>
+        </section>
+      `;
+    }
+
+    function answerLatihan(optIdx) {
+      const idx = state.latihanIndex;
+      const item = latihanData[idx];
+      const prevAns = state.latihanAnswers[idx];
+      state.latihanAnswers[idx] = optIdx;
+
+      if (optIdx === item.correct) {
+        playTone('success');
+        if (prevAns !== item.correct) state.stars += 3;
+      } else {
+        playTone('error');
+      }
+      saveState();
+      renderPage();
+    }
+
+    /* =========================================================================
+       HALAMAN 6: KUIS AKHIR 10 SOAL DIACAK OTOMATIS (ASESMEN OF LEARNING)
+       ========================================================================= */
+    function initShuffledKuis() {
+      // Acak urutan soal dan simpan indeks asli untuk evaluasi
+      const shuffled = bankSoalKuis
+        .map((q, originalIdx) => ({ ...q, originalIdx }))
+        .sort(() => Math.random() - 0.5);
+      state.kuisQuestions = shuffled;
+      state.kuisIndex = 0;
+      state.kuisAnswers = {};
+      state.kuisSubmitted = false;
+      state.kuisStartTime = Date.now();
+      saveState();
+    }
+
+    function renderKuis() {
+      if (state.kuisQuestions.length === 0) initShuffledKuis();
+
+      if (state.kuisSubmitted) {
+        return `
+          <section class="page-section space-y-6 text-center bg-white p-8 rounded-3xl border-4 border-teal-600 shadow-md">
+            <div class="text-6xl">🏆</div>
+            <h2 class="text-3xl font-display font-bold text-teal-900">Kuis Akhir Telah Selesai!</h2>
+            <p class="text-lg text-slate-700">Kamu telah menyelesaikan 10 soal evaluasi acak. Yuk lihat rekap nilai dan pembahasanmu di halaman Hasil!</p>
+            <div class="flex flex-wrap justify-center gap-4 pt-2">
+              <button onclick="navigateTo('hasil')" class="touch-target px-8 py-4 rounded-3xl bg-amber-500 text-white font-display font-bold text-xl shadow-lg">
+                🏆 Lihat Hasil & Nilai
+              </button>
+              <button onclick="initShuffledKuis(); renderPage();" class="touch-target px-6 py-4 rounded-3xl bg-sky-100 text-sky-900 border-2 border-sky-400 font-bold text-lg">
+                🔄 Ulangi Kuis (Soal Diacak Ulang)
+              </button>
+            </div>
+          </section>
+        `;
+      }
+
+      const idx = state.kuisIndex;
+      const qObj = state.kuisQuestions[idx];
+      const total = state.kuisQuestions.length;
+      const progress = Math.round(((idx + 1) / total) * 100);
+      const selected = state.kuisAnswers[idx];
+
+      return `
+        <section class="page-section space-y-5">
+          <!-- Progress Bar Kuis -->
+          <div class="bg-white p-4 rounded-3xl border-2 border-teal-200 shadow-sm space-y-2">
+            <div class="flex justify-between items-center font-bold text-sm sm:text-base">
+              <span class="text-teal-900">❓ Kuis Akhir (Soal Acak) • Nomor ${idx + 1} / ${total}</span>
+              <span class="text-amber-700">${progress}% Selesai</span>
+            </div>
+            <div class="w-full h-4 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full bg-teal-600 transition-all duration-300" style="width: ${progress}%"></div>
+            </div>
+          </div>
+
+          <!-- Kartu Soal -->
+          <div class="bg-white p-6 sm:p-8 rounded-3xl border-2 border-teal-300 shadow-sm space-y-6">
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 leading-relaxed">${idx + 1}. ${qObj.q}</h3>
+
+            <div class="grid grid-cols-1 gap-3">
+              ${qObj.options.map((opt, i) => {
+                const isSelected = selected === i;
+                return `
+                  <button onclick="selectKuisOption(${i})" class="touch-target p-4 rounded-2xl border-2 text-left font-bold text-base sm:text-lg flex items-center gap-4 transition ${isSelected ? 'bg-teal-700 text-white border-teal-900 shadow-md' : 'bg-white border-slate-300 hover:bg-teal-50 text-slate-800'}">
+                    <span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${isSelected ? 'bg-amber-400 text-slate-900' : 'bg-teal-100 text-teal-900'}">${['A', 'B', 'C', 'D'][i]}</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Navigasi Nomor Kuis -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t">
+              <button onclick="state.kuisIndex = Math.max(0, state.kuisIndex - 1); renderPage();" ${idx === 0 ? 'disabled' : ''} class="touch-target px-5 py-3 rounded-2xl bg-slate-100 border-2 border-slate-300 font-bold disabled:opacity-40">
+                ⬅️ Soal Sebelumnya
+              </button>
+
+              ${idx < total - 1 ? `
+                <button onclick="state.kuisIndex++; renderPage();" class="touch-target px-6 py-3 rounded-2xl bg-sky-700 text-white font-bold shadow">
+                  Soal Berikutnya ➡️
+                </button>
+              ` : `
+                <button onclick="submitKuis()" class="touch-target px-8 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-display font-bold text-xl shadow-lg">
+                  ✅ Kumpulkan Jawaban
+                </button>
+              `}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function selectKuisOption(optIdx) {
+      playTone('click');
+      state.kuisAnswers[state.kuisIndex] = optIdx;
+      saveState();
+      renderPage();
+    }
+
+    function submitKuis() {
+      const answeredCount = Object.keys(state.kuisAnswers).length;
+      if (answeredCount < state.kuisQuestions.length) {
+        showModal('Belum Lengkap 📝', `Kamu baru menjawab ${answeredCount} dari ${state.kuisQuestions.length} soal. Yuk lengkapi semua nomor sebelum dikumpulkan!`, '❓');
+        return;
+      }
+      playTone('success');
+      state.kuisSubmitted = true;
+      state.kuisDurationSec = Math.max(10, Math.round((Date.now() - (state.kuisStartTime || Date.now())) / 1000));
+      state.stars += 15;
+      saveState();
+      navigateTo('hasil');
+    }
+
+    /* =========================================================================
+       HALAMAN 7: HASIL BELAJAR & PEMBAHASAN
+       ========================================================================= */
+    function renderHasil() {
+      let benar = 0;
+      const total = state.kuisQuestions.length || 10;
+
+      if (state.kuisSubmitted && state.kuisQuestions.length > 0) {
+        state.kuisQuestions.forEach((q, i) => {
+          if (state.kuisAnswers[i] === q.correct) benar++;
+        });
+      }
+
+      const salah = state.kuisSubmitted ? total - benar : 0;
+      const skor = state.kuisSubmitted ? Math.round((benar / total) * 100) : 0;
+
+      let badge = { title: 'Belum Mengerjakan Kuis', icon: '📝', desc: 'Yuk kerjakan Kuis Akhir terlebih dahulu untuk melihat pencapaianmu!', color: 'bg-slate-100 border-slate-300' };
+      if (state.kuisSubmitted) {
+        if (skor >= 80) {
+          badge = { title: 'LUAR BIASA! Duta Damai Qur\'ani 🌟', icon: '🏆', desc: 'Masya Allah! Pemahamanmu tentang Q.S. Ali \'Imran/3: 64 dan Al-Baqarah/2: 256 sangat membanggakan.', color: 'bg-emerald-50 border-emerald-500' };
+        } else if (skor >= 60) {
+          badge = { title: 'HEBAT! Terus Tingkatkan 👍', icon: '🎖️', desc: 'Bagus! Kamu sudah memahami sebagian besar materi. Yuk baca pembahasan di bawah agar makin mahir.', color: 'bg-sky-50 border-sky-500' };
+        } else {
+          badge = { title: 'TETAP SEMANGAT BELAJAR 💪', icon: '🌱', desc: 'Jangan menyerah! Silakan pelajari kembali bagian Arti Kata & Pesan Pokok, lalu coba kuis ulang.', color: 'bg-amber-50 border-amber-500' };
+        }
+      }
+
+      const reviewHtml = state.kuisSubmitted ? state.kuisQuestions.map((q, i) => {
+        const isRight = state.kuisAnswers[i] === q.correct;
+        return `
+          <div class="p-4 rounded-2xl border-2 ${isRight ? 'bg-emerald-50/60 border-emerald-300' : 'bg-rose-50/60 border-rose-300'} space-y-1">
+            <p class="font-bold text-slate-900">${i + 1}. ${q.q}</p>
+            <p class="text-sm font-bold ${isRight ? 'text-emerald-800' : 'text-rose-800'}">
+              ${isRight ? '✓ Jawabanmu Benar' : `✗ Jawabanmu: ${q.options[state.kuisAnswers[i]]} | Kunci: ${q.options[q.correct]}`}
+            </p>
+            <p class="text-sm text-slate-700">💡 Pembahasan: ${q.discuss}</p>
+          </div>
+        `;
+      }).join('') : '';
+
+      return `
+        <section class="page-section space-y-6">
+          <div class="p-6 sm:p-8 rounded-3xl border-4 ${badge.color} text-center space-y-4 shadow-sm">
+            <div class="text-6xl">${badge.icon}</div>
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900">${badge.title}</h2>
+            <p class="text-base sm:text-lg text-slate-700 max-w-2xl mx-auto">${badge.desc}</p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 max-w-3xl mx-auto">
+              <div class="bg-white p-4 rounded-2xl border shadow-sm">
+                <p class="text-xs font-bold text-slate-500">NILAI AKHIR</p>
+                <p class="text-3xl font-display font-bold text-teal-700">${skor}</p>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border shadow-sm">
+                <p class="text-xs font-bold text-slate-500">BENAR</p>
+                <p class="text-3xl font-display font-bold text-emerald-600">${benar}</p>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border shadow-sm">
+                <p class="text-xs font-bold text-slate-500">SALAH</p>
+                <p class="text-3xl font-display font-bold text-rose-600">${salah}</p>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border shadow-sm">
+                <p class="text-xs font-bold text-slate-500">WAKTU</p>
+                <p class="text-2xl font-display font-bold text-sky-700">${state.kuisDurationSec} dtk</p>
+              </div>
+            </div>
+          </div>
+
+          ${state.kuisSubmitted ? `
+            <div class="bg-white p-6 rounded-3xl border-2 border-teal-200 space-y-4">
+              <h3 class="text-xl font-display font-bold text-teal-900">📋 Pembahasan Jawaban Kuis</h3>
+              <div class="space-y-3">${reviewHtml}</div>
+            </div>
+          ` : `
+            <div class="text-center">
+              <button onclick="navigateTo('kuis')" class="touch-target px-8 py-4 rounded-3xl bg-amber-500 text-white font-display font-bold text-xl shadow">
+                ❓ Mulai Kuis Sekarang
+              </button>
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    /* =========================================================================
+       HALAMAN 8: REFLEKSI & PENUTUP (ASESMEN AS LEARNING)
+       ========================================================================= */
+    function renderRefleksi() {
+      const moods = [
+        { id: 'senang', emoji: '😄', label: 'Sangat Senang' },
+        { id: 'paham', emoji: '🤓', label: 'Paham & Semangat' },
+        { id: 'berpikir', emoji: '🤔', label: 'Masih Perlu Latihan' }
+      ];
+
+      return `
+        <section class="page-section space-y-6">
+          ${renderMascot('proud', 'Alhamdulillah! Kamu sudah sampai di tahap refleksi diri. Ceritakan perasaanmu dan niat baikmu setelah mempelajari Bab 6 ini!')}
+
+          <div class="bg-white p-6 sm:p-8 rounded-3xl border-2 border-teal-300 shadow-sm space-y-6">
+            <div>
+              <h3 class="text-xl font-display font-bold text-teal-900 mb-3">1. Bagaimana perasaanmu belajar hari ini?</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                ${moods.map(m => `
+                  <button onclick="state.refleksi.mood='${m.id}'; saveState(); renderPage();" class="touch-target p-4 rounded-2xl border-2 font-bold flex items-center justify-center gap-3 transition ${state.refleksi.mood === m.id ? 'bg-amber-100 border-amber-500 scale-102 shadow' : 'bg-slate-50 border-slate-200 hover:bg-teal-50'}">
+                    <span class="text-3xl">${m.emoji}</span><span>${m.label}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-display font-bold text-teal-900 mb-2">2. Bagian mana yang paling kamu sukai atau masih terasa sulit?</h3>
+              <input type="text" value="${state.refleksi.sulit}" onchange="state.refleksi.sulit=this.value; saveState();" placeholder="Contoh: Saya suka game menyusun ayat, ingin melancarkan tajwid Iqlab..." class="w-full p-4 rounded-2xl border-2 border-teal-300 text-base sm:text-lg focus:outline-none focus:border-amber-500" />
+            </div>
+
+            <div>
+              <h3 class="text-xl font-display font-bold text-teal-900 mb-2">3. Kebiasaan baik apa yang akan kamu lakukan terhadap teman yang berbeda?</h3>
+              <input type="text" value="${state.refleksi.aksi}" onchange="state.refleksi.aksi=this.value; saveState();" placeholder="Contoh: Menghormati teman saat beribadah dan bermusyawarah dengan santun..." class="w-full p-4 rounded-2xl border-2 border-teal-300 text-base sm:text-lg focus:outline-none focus:border-amber-500" />
+            </div>
+
+            <button onclick="simpanRefleksi()" class="touch-target w-full sm:w-auto px-8 py-4 rounded-3xl bg-teal-700 hover:bg-teal-800 text-white font-display font-bold text-xl shadow-lg">
+              💾 Simpan Refleksi & Selesaikan Bab 6
+            </button>
+          </div>
+
+          <!-- Penutup & Motivasi -->
+          <div class="bg-gradient-to-r from-teal-700 to-sky-700 text-white p-6 sm:p-8 rounded-3xl shadow-lg text-center space-y-4">
+            <h3 class="text-2xl sm:text-3xl font-display font-bold">🌟 Pesan Penutup & Motivasi</h3>
+            <p class="text-lg sm:text-xl max-w-2xl mx-auto">
+              "Agama yang paling dicintai Allah dan Rasul-Nya adalah yang lurus lagi toleran. Teruslah menjadi anak saleh dan salehah yang membawa kedamaian di mana pun berada!"
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              <button onclick="resetAllProgress()" class="touch-target px-5 py-3 rounded-2xl bg-white/20 hover:bg-white/30 text-white font-bold border border-white/40">
+                🔄 Ulangi Media dari Awal
+              </button>
+              <button onclick="navigateTo('beranda')" class="touch-target px-6 py-3 rounded-2xl bg-amber-400 text-slate-900 font-bold shadow">
+                🏠 Kembali ke Beranda
+              </button>
+            </div>
+            <p class="text-xs opacity-90 pt-2">Media Pembelajaran Interaktif PAI Kelas 5 • M. Ripani, S.Pd © 2026</p>
+          </div>
+        </section>
+      `;
+    }
+
+    function simpanRefleksi() {
+      playTone('success');
+      state.stars += 5;
+      saveState();
+      showModal('Terima Kasih Anak Hebat! 💖', 'Refleksi belajarmu telah tersimpan. Semoga Allah Swt. senantiasa memberkahi ilmumu dan menjadikanmu pelopor kedamaian!', '🌟');
+    }
+
+    function resetAllProgress() {
+      localStorage.removeItem('mpi_pai5_bab6_ripani');
+      state = { ...defaultState };
+      matchedPairs = [];
+      selectedLeft = null;
+      gameRunning = false;
+      clearInterval(gameTimerInterval);
+      navigateTo('beranda');
+      showModal('Media Diatur Ulang 🔄', 'Semua progres telah direset. Selamat belajar kembali dari awal!', '✨');
+    }
+
+    /* =========================================================================
+       HALAMAN 9: PETUNJUK PENGGUNAAN & TUJUAN PEMBELAJARAN
+       ========================================================================= */
+    function renderPetunjuk() {
+      return `
+        <section class="page-section space-y-6">
+          <div class="bg-white p-6 sm:p-8 rounded-3xl border-2 border-teal-300 shadow-sm space-y-6">
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-teal-900">📋 Petunjuk Penggunaan & Tujuan Pembelajaran</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="bg-teal-50 p-5 rounded-2xl border border-teal-200 space-y-2">
+                <h3 class="text-xl font-display font-bold text-teal-900">🎯 Tujuan Pembelajaran (Fase C)</h3>
+                <ol class="list-decimal list-inside space-y-1.5 text-base text-slate-800">
+                  <li>Menyakini kebenaran pokok Q.S. Ali 'Imran/3: 64 dan Al-Baqarah/2: 256.</li>
+                  <li>Membaca Q.S. Ali 'Imran/3: 64 dan Al-Baqarah/2: 256 dengan fasih.</li>
+                  <li>Menjelaskan pesan-pesan pokok kedua surah dengan benar.</li>
+                  <li>Mengemukakan pendapat terkait kerukunan dan toleransi.</li>
+                  <li>Menemukan perilaku yang sesuai dengan isi ayat.</li>
+                  <li>Mengambil ibrah (hikmah) hidup damai dalam kebersamaan.</li>
+                </ol>
+              </div>
+
+              <div class="bg-sky-50 p-5 rounded-2xl border border-sky-200 space-y-2">
+                <h3 class="text-xl font-display font-bold text-sky-900">🧭 Panduan Menu Navigasi</h3>
+                <ul class="space-y-2 text-base text-slate-800">
+                  <li><strong>🏠 Beranda:</strong> Halaman sampul utama media.</li>
+                  <li><strong>📖 Materi:</strong> Video, bacaan tajwid, menulis, arti kata, pesan pokok, & hafalan.</li>
+                  <li><strong>🎯 Aktivitas:</strong> Permainan menjodohkan lafal dengan artinya.</li>
+                  <li><strong>🎮 Game:</strong> Tantangan menyusun potongan ayat berantai.</li>
+                  <li><strong>📝 Latihan:</strong> 5 soal latihan berpetunjuk langsung.</li>
+                  <li><strong>❓ Kuis:</strong> 10 soal evaluasi akhir yang teracak otomatis.</li>
+                  <li><strong>🏆 Hasil & 💭 Refleksi:</strong> Nilai akhir, pembahasan, dan jurnal sikap.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* =========================================================================
+       HELPER MODAL & REWARD
+       ========================================================================= */
+    function showModal(title, message, icon = '🌟') {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+      document.getElementById('modal-icon').textContent = icon;
+      const modal = document.getElementById('custom-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      playTone('click');
+      const modal = document.getElementById('custom-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function addStarReward(amount, msg) {
+      playTone('success');
+      state.stars += amount;
+      saveState();
+      showModal('Poin Bertambah! ⭐', msg, '🎉');
+    }
+
+    // Inisialisasi saat halaman dimuat
+    window.onload = function() {
+      renderPage();
+    };
+  </script>
+</body>
+</html>
